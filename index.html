@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6tIbqHdcuXswxiTBsBnQE0Vin5Q/Ig1WalFJFIpmPWE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KM0/aFHSHoT6oNMl6n1dfDKA0Qgu80V6T/giqYpxgVc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Родословная · Семейный архив</title><link rel="icon" href="data:,">
 <style>*{box-sizing:border-box}
 :root{--ink:#262f29;--stone:#6d7268;--bg:#f7f6f0;--line:#e4e4db;--white:#fffef9;--serif:Georgia,'Times New Roman',serif;--shade:0 3px 22px #40391b0a,0 1px 5px #38342608;font:15px/1.53 'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg)}
@@ -740,6 +740,9 @@ class Camera{
    time=e.timeStamp;prev=next;this.queue()
   }
   surface.onpointercancel=surface.onpointerup=surface.onlostpointercapture=e=>{
+   // A touched SVG child loses implicit capture when the surface takes over.
+   // Its bubbling event must not end the drag or remove a pinch contact.
+   if(e.type==='lostpointercapture'&&e.target!==surface)return
    if(!touches.delete(e.pointerId))return
    if(touches.size){prev=gesture();time=e.timeStamp;velocity=[0,0];return}
    if(!moved||reduced.matches||e.type!=='pointerup'||e.timeStamp-time>80)return
